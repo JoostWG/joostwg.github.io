@@ -4,7 +4,8 @@ import vue from '@vitejs/plugin-vue'
 import vueJsx from '@vitejs/plugin-vue-jsx'
 import vueDevTools from 'vite-plugin-vue-devtools'
 import tailwindcss from '@tailwindcss/vite'
-import { quasar } from '@quasar/vite-plugin'
+import Components from 'unplugin-vue-components/vite'
+import { AntDesignVueResolver } from 'unplugin-vue-components/resolvers'
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -13,8 +14,16 @@ export default defineConfig({
     vueJsx(),
     vueDevTools(),
     tailwindcss(),
-    quasar({
-      sassVariables: fileURLToPath(new URL('./src/assets/quasar-variables.sass', import.meta.url)),
+    // quasar({
+    //   sassVariables: fileURLToPath(new URL('./src/assets/quasar-variables.sass', import.meta.url)),
+    // }),
+    Components({
+      resolvers: [
+        AntDesignVueResolver({
+          importStyle: false,
+        }),
+      ],
+      dts: true,
     }),
   ],
   resolve: {

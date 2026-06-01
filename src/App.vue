@@ -1,31 +1,21 @@
-<script setup lang="ts">
-import { useQuasar } from 'quasar'
-
-const $q = useQuasar()
-
-$q.dark.set(true)
-</script>
-
 <template>
-  <q-layout>
-    <q-header
-      reveal
-      bordered
-      class="bg-dark text-white"
-    >
-      <q-toolbar>
-        <q-toolbar-title class="tw:flex tw:gap-4">
-          <!-- Wth is this -->
+  <a-layout>
+    <a-layout-header>
+      <a-menu
+        mode="horizontal"
+        theme="dark"
+      >
+        <a-menu-item key="home">
           <router-link to="/">Home</router-link>
+        </a-menu-item>
+        <a-menu-item key="drivers">
           <router-link to="/drivers">Drivers</router-link>
-        </q-toolbar-title>
-      </q-toolbar>
-    </q-header>
+        </a-menu-item>
+      </a-menu>
+    </a-layout-header>
 
-    <q-page-container>
+    <a-layout-content>
       <router-view />
-    </q-page-container>
-  </q-layout>
+    </a-layout-content>
+  </a-layout>
 </template>
-
-<style scoped></style>

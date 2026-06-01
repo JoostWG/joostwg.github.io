@@ -1,23 +1,27 @@
 <script setup lang="ts">
-import ApiTable from '@/components/ApiTable.vue'
-import type { Result } from 'f1-garage/jolpica'
+// import type { Result } from 'f1-garage/jolpica'
 
-function formatPositionDiff(diff: number): string {
-  return `${['-', '=', '+'][Math.sign(diff) + 1]} ${Math.abs(diff).toString().padStart(2)}`
-}
+// function formatPositionDiff(diff: number): string {
+//   return `${['-', '=', '+'][Math.sign(diff) + 1]} ${Math.abs(diff).toString().padStart(2)}`
+// }
 
-function getRealDiff(allResults: Result[], result: Result): number {
-  return (
-    Number(result.grid) -
-    Number(result.position) -
-    allResults.filter((r) => Number(r.grid) < Number(result.grid) && r.finishingTime === null)
-      .length
-  )
-}
+// function getRealDiff(allResults: Result[], result: Result): number {
+//   return (
+//     Number(result.grid) -
+//     Number(result.position) -
+//     allResults.filter((r) => Number(r.grid) < Number(result.grid) && r.finishingTime === null)
+//       .length
+//   )
+// }
 </script>
 
 <template>
-  <div class="tw:grid tw:grid-cols-12 tw:p-4">
+  <a-card>
+    <p>card content</p>
+    <p>card content</p>
+    <p>card content</p>
+  </a-card>
+  <!-- <div class="tw:grid tw:grid-cols-12 tw:p-4">
     <div class="tw:col-span-full tw:md:col-span-10 tw:lg:col-span-8">
       <q-card
         flat
@@ -103,5 +107,5 @@ function getRealDiff(allResults: Result[], result: Result): number {
         />
       </q-card>
     </div>
-  </div>
+  </div> -->
 </template>
